@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="description" content="کیمیا، گالری و آتلیه‌ای در تهران برای هنر معاصر ایران. دوره‌ها، نمایشگاه‌ها و پذیرش.">
+  <title>گالری کیمیا | خانه‌ای برای هنر در تهران</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('kimia.lang') || 'fa';
+        document.documentElement.lang = saved;
+        document.documentElement.dir = saved === 'fa' ? 'rtl' : 'ltr';
+        document.documentElement.classList.add('js');
+      } catch (error) {
+        document.documentElement.classList.add('js');
+      }
+    })();
+  </script>
+</head>
+<body data-page="home">
+
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">پرش به محتوا</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="کیمیا" data-i18n-aria="a11y.home">
+        <span class="brand-mark" id="brandMark">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="22.4" fill="none" stroke="currentColor" stroke-width="0.7"/>
+            <path d="M17.4 13.5v21M30.8 13.5L18.6 24l12.2 10.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+          </svg>
+        </span>
+        <span class="brand-text" id="brandText">
+          <span class="brand-name">KIMIA</span>
+          <span class="brand-sub" data-i18n="brand.sub">گالری و آتلیه</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="اصلی">
+        <a href="index.html#programs" data-i18n="nav.programs">دوره‌ها</a>
+        <a href="index.html#gallery" data-i18n="nav.gallery">گالری</a>
+        <a href="index.html#house" data-i18n="nav.house">درباره</a>
+        <a href="reception.html" data-i18n="nav.reception">پذیرش</a>
+      </nav>
+
+      <div class="header-tools">
+        <div class="lang-switch" role="group" aria-label="زبان" data-i18n-aria="a11y.lang">
+          <button class="lang-btn" data-lang="fa" type="button">FA</button>
+          <span class="lang-rule" aria-hidden="true"></span>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+        </div>
+
+        <button class="tool-btn selection-btn" id="selectionBtn" type="button" aria-label="انتخاب شما" data-i18n-aria="a11y.selection" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 8.5h14l-1 12H6l-1-12Z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M9 9V6.8a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          </svg>
+          <span class="selection-count" id="selectionCount">۰</span>
+        </button>
+
+        <button class="tool-btn menu-btn" id="menuBtn" type="button" aria-label="باز کردن منو" data-i18n-aria="a11y.menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <p class="mobile-kicker" data-i18n="brand.sub">گالری و آتلیه</p>
+      <nav class="mobile-nav" aria-label="منوی موبایل">
+        <a href="index.html#programs"><span data-num="1" data-pad="2">01</span><span data-i18n="nav.programs">دوره‌ها</span></a>
+        <a href="index.html#gallery"><span data-num="2" data-pad="2">02</span><span data-i18n="nav.gallery">گالری</span></a>
+        <a href="index.html#house"><span data-num="3" data-pad="2">03</span><span data-i18n="nav.house">درباره</span></a>
+        <a href="reception.html"><span data-num="4" data-pad="2">04</span><span data-i18n="nav.reception">پذیرش</span></a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <div class="lang-switch lang-switch-dark" role="group" aria-label="زبان" data-i18n-aria="a11y.lang">
+          <button class="lang-btn" data-lang="fa" type="button">FA</button>
+          <span class="lang-rule" aria-hidden="true"></span>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+        </div>
+        <p data-i18n="footer.location">تهران، ایران</p>
+        <a href="mailto:reception@kimiagallery.com">reception@kimiagallery.com</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <section class="hero">
+      <span class="hero-vertical" data-i18n="hero.vertical">گالری و آتلیه، تهران</span>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="kicker hero-kicker reveal" data-i18n="hero.kicker">تهران <span class="dot"></span> از ۱۳۹۳</p>
+          <h1 class="hero-title reveal" data-i18n="hero.title">هنر، در <em>آرام‌ترین</em> شکلِ خود.</h1>
+          <p class="hero-lede reveal" data-i18n="hero.lede">کیمیا گالری و آتلیه‌ای در تهران است. خانه‌ای برای هنر معاصر ایران، و برای آهستگیِ ساختن.</p>
+
+          <div class="hero-actions reveal">
+            <a class="btn btn-solid" href="#programs">
+              <span data-i18n="hero.cta">دیدن دوره‌ها</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-ghost" href="reception.html" data-i18n="hero.cta2">هماهنگی بازدید</a>
+          </div>
+
+          <ul class="hero-stats reveal">
+            <li>
+              <strong data-num="30" data-plus="true">۳۰+</strong>
+              <span data-i18n="hero.stat1">دوره</span>
+            </li>
+            <li>
+              <strong data-num="325" data-plus="true">۳۲۵+</strong>
+              <span data-i18n="hero.stat2">هنرمند مقیم</span>
+            </li>
+            <li>
+              <strong data-num="18">۱۸</strong>
+              <span data-i18n="hero.stat3">مدرک بین‌المللی</span>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="hero-art reveal">
+          <div class="art-frame">
+            <span class="frame-corner corner-tl" aria-hidden="true"></span>
+            <span class="frame-corner corner-tr" aria-hidden="true"></span>
+            <span class="frame-corner corner-bl" aria-hidden="true"></span>
+            <span class="frame-corner corner-br" aria-hidden="true"></span>
+            <div class="art-frame-inner">
+              <svg viewBox="0 0 760 950" preserveAspectRatio="xMidYMid slice" role="img" aria-label="اثر چکیده، جای‌نگهدار">
+                <defs>
+                  <linearGradient id="heroGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#e6d3aa"/>
+                    <stop offset="0.48" stop-color="#b18d55"/>
+                    <stop offset="1" stop-color="#6b5029"/>
+                  </linearGradient>
+                  <filter id="heroGrain">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" stitchTiles="stitch"/>
+                    <feColorMatrix type="saturate" values="0"/>
+                  </filter>
+                </defs>
+                <rect width="760" height="950" fill="#181511"/>
+                <rect y="650" width="760" height="300" fill="#211c15"/>
+                <circle cx="380" cy="430" r="252" fill="none" stroke="url(#heroGold)" stroke-width="1.1"/>
+                <circle cx="380" cy="430" r="252" fill="none" stroke="#e6d3aa" stroke-width="34" stroke-dasharray="1 14" opacity="0.42"/>
+                <path d="M118 764C238 560 470 556 646 734" fill="none" stroke="url(#heroGold)" stroke-width="52" stroke-linecap="round"/>
+                <path d="M152 822C302 652 470 642 664 782" fill="none" stroke="#0b0907" stroke-width="24" stroke-linecap="round" opacity="0.72"/>
+                <rect x="290" y="268" width="180" height="264" fill="#0e0c09" opacity="0.58"/>
+                <rect x="290" y="268" width="180" height="264" fill="none" stroke="url(#heroGold)" stroke-width="0.8"/>
+                <circle cx="380" cy="400" r="56" fill="url(#heroGold)" opacity="0.9"/>
+                <circle cx="380" cy="400" r="56" fill="none" stroke="#f2e6cd" stroke-width="0.6"/>
+                <path d="M380 64v122M380 700v122" stroke="#8d7350" stroke-width="0.6"/>
+                <rect width="760" height="950" filter="url(#heroGrain)" opacity="0.15" style="mix-blend-mode:overlay"/>
+              </svg>
+            </div>
+          </div>
+          <figcaption class="art-caption">
+            <span data-i18n="hero.caption1">ک / ۰۱</span>
+            <span data-i18n="hero.caption2">مطالعهٔ بی‌نام، ۱۴۰۵</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <a class="hero-scroll" href="#programs" aria-label="به پایین بروید" data-i18n-aria="a11y.scroll">
+        <span data-i18n="hero.scroll">کاوش کنید</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span data-i18n="marquee.painting">نقاشی</span><i>✦</i>
+          <span data-i18n="marquee.sculpture">مجسمه‌سازی</span><i>✦</i>
+          <span data-i18n="marquee.calligraphy">خطاطی</span><i>✦</i>
+          <span data-i18n="marquee.ceramics">سرامیک</span><i>✦</i>
+          <span data-i18n="marquee.curatorship">کیوریتوری</span><i>✦</i>
+          <span data-i18n="marquee.texture">تکسچر</span><i>✦</i>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span data-i18n="marquee.painting">نقاشی</span><i>✦</i>
+          <span data-i18n="marquee.sculpture">مجسمه‌سازی</span><i>✦</i>
+          <span data-i18n="marquee.calligraphy">خطاطی</span><i>✦</i>
+          <span data-i18n="marquee.ceramics">سرامیک</span><i>✦</i>
+          <span data-i18n="marquee.curatorship">کیوریتوری</span><i>✦</i>
+          <span data-i18n="marquee.texture">تکسچر</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <section class="section programs" id="programs">
+      <div class="section-head reveal">
+        <p class="kicker" data-i18n="programs.kicker">۰۱ <span>آتلیه</span></p>
+        <h2 class="section-title" data-i18n="programs.title">دوره‌هایی که <em>با دست</em> شکل می‌گیرند.</h2>
+        <p class="section-lede" data-i18n="programs.lede">گروه‌های کوچک، استادانِ در حال کار، و ریتمی که به هنر احترام می‌گذارد. هر دوره با بازبینی مجموعهٔ کار و مدرک بین‌المللی به پایان می‌رسد.</p>
+      </div>
+
+      <div class="filter-row reveal" role="group" aria-label="فیلتر دوره‌ها">
+        <button class="filter is-active" type="button" data-filter="all" data-i18n="filters.all">همه</button>
+        <button class="filter" type="button" data-filter="painting" data-i18n="filters.painting">نقاشی</button>
+        <button class="filter" type="button" data-filter="handcraft" data-i18n="filters.handcraft">صنایع دستی</button>
+        <button class="filter" type="button" data-filter="traditional" data-i18n="filters.traditional">سنتی</button>
+        <button class="filter" type="button" data-filter="curatorship" data-i18n="filters.curatorship">کیوریتوری</button>
+      </div>
+
+      <div class="program-grid" id="programGrid"></div>
+
+      <noscript>
+        <p class="noscript">برای دیدن دوره‌ها، جاوااسکریپت را فعال کنید.</p>
+      </noscript>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="gallery-inner">
+        <div class="gallery-art reveal">
+          <div class="exhibit-frame">
+            <svg viewBox="0 0 760 950" preserveAspectRatio="xMidYMid slice" role="img" aria-label="اثر چکیده، جای‌نگهدار">
+              <defs>
+                <linearGradient id="exhibitGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#e2cfa6"/>
+                  <stop offset="1" stop-color="#a47e47"/>
+                </linearGradient>
+                <filter id="exhibitGrain">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch"/>
+                  <feColorMatrix type="saturate" values="0"/>
+                </filter>
+              </defs>
+              <rect width="760" height="950" fill="#efe8da"/>
+              <path d="M52 716C218 512 332 700 706 246" fill="none" stroke="#14120e" stroke-width="116" stroke-linecap="round"/>
+              <path d="M112 792C296 610 492 724 712 502" fill="none" stroke="#14120e" stroke-width="18" opacity="0.66"/>
+              <rect x="112" y="150" width="164" height="164" fill="url(#exhibitGold)"/>
+              <circle cx="596" cy="690" r="68" fill="#a3442f" opacity="0.92"/>
+              <line x1="86" y1="872" x2="674" y2="872" stroke="#14120e" stroke-width="0.8"/>
+              <text x="86" y="914" font-family="Georgia, serif" font-size="17" letter-spacing="7" fill="#6f6657">KIMIA / 2026</text>
+              <rect width="760" height="950" filter="url(#exhibitGrain)" opacity="0.12" style="mix-blend-mode:multiply"/>
+            </svg>
+          </div>
+          <span class="exhibit-badge" data-i18n="gallery.badge">در حال نمایش</span>
+        </div>
+
+        <div class="gallery-copy reveal">
+          <p class="kicker kicker-light" data-i18n="gallery.kicker">۰۲ <span>در حال نمایش</span></p>
+          <h2 class="gallery-title" data-i18n="gallery.title">وزنِ<br><em>نور</em></h2>
+          <p class="gallery-meta" data-i18n="gallery.meta">نمایشگاه گروهی <span class="sep"></span> ۲۳ آبان تا ۹ اسفند ۱۴۰۵</p>
+          <p class="gallery-lede" data-i18n="gallery.lede">هفت نقاش، یک سالنِ طولانی. مطالعه‌ای دربارهٔ نشستن نور بر رنگ، پارچه و سنگ. کیوریتوری: آتلیهٔ کیمیا.</p>
+          <a class="btn btn-light" href="reception.html">
+            <span data-i18n="gallery.cta">بازدید از گالری</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <p class="gallery-hours" data-i18n="gallery.hours">شنبه تا پنجشنبه، ۱۰ تا ۱۹. بازدید با هماهنگی.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section house" id="house">
+      <div class="house-grid">
+        <div class="house-copy reveal">
+          <p class="kicker" data-i18n="house.kicker">۰۳ <span>خانه</span></p>
+          <h2 class="section-title" data-i18n="house.title">ده سال <em>نگاهِ نزدیک.</em></h2>
+          <p class="house-text" data-i18n="house.p1">کیمیا در سال ۱۳۹۳ با یک استودیوی کوچک در تهران آغاز شد. امروز گالری و آتلیه‌ای است با سی دوره در نقاشی، صنایع دستی، هنرهای سنتی و کیوریتوری.</p>
+          <p class="house-text" data-i18n="house.p2">اتاق‌ها را آرام نگه می‌داریم. گروه‌ها را کوچک. باور داریم تکنیک شکلی از مراقبت است، و اثرِ تمام‌شده باید بتواند تنهایی یک اتاق را نگه دارد.</p>
+          <ul class="house-values">
+            <li><span data-num="1" data-pad="2">۰۱</span><span data-i18n="house.v1">گروه‌های کوچک، حداکثر دوازده نفر</span></li>
+            <li><span data-num="2" data-pad="2">۰۲</span><span data-i18n="house.v2">استادانی که می‌نمایند و می‌سازند</span></li>
+            <li><span data-num="3" data-pad="2">۰۳</span><span data-i18n="house.v3">یک نمایشگاه تازه در هر فصل</span></li>
+            <li><span data-num="4" data-pad="2">۰۴</span><span data-i18n="house.v4">مدرکی که در بیرون از ایران شناخته می‌شود</span></li>
+          </ul>
+        </div>
+
+        <div class="house-orbit reveal" aria-hidden="true">
+          <svg viewBox="0 0 400 400">
+            <g fill="none" stroke="currentColor">
+              <circle cx="200" cy="200" r="174" stroke-width="0.5"/>
+              <circle cx="200" cy="200" r="136" stroke-width="0.5" stroke-dasharray="1 7"/>
+              <path d="M200 26 242 158 374 200 242 242 200 374 158 242 26 200 158 158Z" stroke-width="0.9"/>
+              <path d="M200 88 279 121 312 200 279 279 200 312 121 279 88 200 121 121Z" stroke-width="0.7"/>
+              <circle cx="200" cy="200" r="34" stroke-width="0.7"/>
+              <circle cx="200" cy="200" r="3.5" fill="currentColor" stroke="none"/>
+            </g>
+          </svg>
+          <p class="orbit-caption" data-i18n="house.caption">کیمیا<br>از ۱۳۹۳</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <div class="quote-inner reveal">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <blockquote class="quote-text" data-i18n="quote.text">هنر تجمل نیست. هنر راهی است که یک فرهنگ خود را به یاد می‌آورد.</blockquote>
+        <p class="quote-credit" data-i18n="quote.credit">از یادداشت بنیان‌گذار، ۱۳۹۳</p>
+      </div>
+    </section>
+
+    <section class="visit-band">
+      <div class="visit-inner reveal">
+        <div class="visit-title-wrap">
+          <p class="kicker" data-i18n="visit.kicker">۰۴ <span>بازدید</span></p>
+          <h2 class="visit-title" data-i18n="visit.title">بیایید و <em>ببینید.</em></h2>
+        </div>
+        <div class="visit-info">
+          <p class="visit-address" data-i18n="visit.address">تهران، فرشته، خیابان خاکزاد، شمارهٔ ۱۸</p>
+          <p class="visit-hours" data-i18n="visit.hours">شنبه تا پنجشنبه، ۱۰ تا ۱۹</p>
+          <p class="visit-note" data-i18n="visit.note">بازدید با هماهنگی قبلی. میز پذیرش حداکثر یک روز کاری پاسخ می‌دهد.</p>
+        </div>
+        <a class="btn btn-solid" href="reception.html">
+          <span data-i18n="visit.cta">پذیرش و بازدید</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="index.html" aria-label="کیمیا" data-i18n-aria="a11y.home">
+          <span class="brand-mark">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="22.4" fill="none" stroke="currentColor" stroke-width="0.7"/>
+              <path d="M17.4 13.5v21M30.8 13.5L18.6 24l12.2 10.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">KIMIA</span>
+            <span class="brand-sub" data-i18n="brand.sub">گالری و آتلیه</span>
+          </span>
+        </a>
+        <p class="footer-about" data-i18n="footer.about">گالری و آتلیه‌ای برای هنر معاصر ایران، در شمال تهران.</p>
+
+        <div class="logo-uploader">
+          <div class="logo-preview" id="logoPreview">
+            <span class="logo-preview-empty" data-i18n="footer.logoEmpty">لوگوی شما اینجا</span>
+          </div>
+          <div class="logo-uploader-copy">
+            <p class="logo-uploader-title" data-i18n="footer.logoTitle">نشان خود را بگذارید</p>
+            <p class="logo-uploader-note" data-i18n="footer.logoNote">لوگوی خود را جایگزین مونوگرام کنید. فقط در همین مرورگر می‌ماند.</p>
+            <div class="logo-uploader-actions">
+              <button class="link-btn" id="logoUploadBtn" type="button" data-i18n="footer.logoUpload">بارگذاری لوگو</button>
+              <button class="link-btn is-muted" id="logoResetBtn" type="button" data-i18n="footer.logoReset" hidden>حذف</button>
+            </div>
+            <input type="file" id="logoInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading" data-i18n="footer.explore">کاوش</h3>
+        <a href="index.html#programs" data-i18n="nav.programs">دوره‌ها</a>
+        <a href="index.html#gallery" data-i18n="nav.gallery">گالری</a>
+        <a href="index.html#house" data-i18n="nav.house">درباره</a>
+        <a href="reception.html" data-i18n="nav.reception">پذیرش</a>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading" data-i18n="footer.contact">تماس</h3>
+        <p data-i18n="footer.address">تهران، فرشته، خیابان خاکزاد، شمارهٔ ۱۸</p>
+        <a href="tel:+982122640000" dir="ltr">+98 21 2264 0000</a>
+        <a href="mailto:reception@kimiagallery.com">reception@kimiagallery.com</a>
+        <p data-i18n="footer.hours">شنبه تا پنجشنبه، ۱۰ تا ۱۹</p>
+      </div>
+
+      <div class="footer-col footer-newsletter">
+        <h3 class="footer-heading" data-i18n="footer.newsletter">خبرنامه</h3>
+        <p data-i18n="footer.newsletterNote">یک نامهٔ کوتاه در هر فصل. نمایشگاه‌ها، دوره‌های تازه، و هیچ چیز دیگر.</p>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <label class="sr-only" for="newsletterEmail" data-i18n="footer.emailLabel">نشانی ایمیل</label>
+          <input type="email" id="newsletterEmail" name="email" placeholder="نشانی ایمیل شما" data-i18n-placeholder="footer.emailPlaceholder" autocomplete="email">
+          <button type="submit" aria-label="عضویت در خبرنامه" data-i18n-aria="a11y.subscribe">→</button>
+        </form>
+        <p class="form-note" id="newsletterNote" role="status"></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 <span data-i18n="footer.name">گالری کیمیا</span>. <span data-i18n="footer.rights">همهٔ حقوق محفوظ است.</span></p>
+      <div class="footer-social">
+        <a href="#" data-i18n="footer.instagram">اینستاگرام</a>
+        <a href="#" data-i18n="footer.whatsapp">واتس‌اپ</a>
+      </div>
+      <p data-i18n="footer.location">تهران، ایران</p>
+    </div>
+  </footer>
+
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+  <aside class="selection-drawer" id="selectionDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true" inert>
+    <div class="drawer-head">
+      <h2 id="drawerTitle" data-i18n="drawer.title">انتخاب شما</h2>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="بستن" data-i18n-aria="a11y.close">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot" id="drawerFoot"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button class="toast-action" id="toastAction" type="button" data-i18n="drawer.view">دیدن انتخاب</button>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
