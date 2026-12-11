@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="description" content="پذیرش گالری و آتلیهٔ کیمیا. رزرو دوره، هماهنگی بازدید و اطلاعات میز پذیرش.">
+  <title>پذیرش | گالری کیمیا</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('kimia.lang') || 'fa';
+        document.documentElement.lang = saved;
+        document.documentElement.dir = saved === 'fa' ? 'rtl' : 'ltr';
+        document.documentElement.classList.add('js');
+      } catch (error) {
+        document.documentElement.classList.add('js');
+      }
+    })();
+  </script>
+</head>
+<body data-page="reception">
+
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">پرش به محتوا</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="کیمیا" data-i18n-aria="a11y.home">
+        <span class="brand-mark" id="brandMark">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="22.4" fill="none" stroke="currentColor" stroke-width="0.7"/>
+            <path d="M17.4 13.5v21M30.8 13.5L18.6 24l12.2 10.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+          </svg>
+        </span>
+        <span class="brand-text" id="brandText">
+          <span class="brand-name">KIMIA</span>
+          <span class="brand-sub" data-i18n="brand.sub">گالری و آتلیه</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="اصلی">
+        <a href="index.html#programs" data-i18n="nav.programs">دوره‌ها</a>
+        <a href="index.html#gallery" data-i18n="nav.gallery">گالری</a>
+        <a href="index.html#house" data-i18n="nav.house">درباره</a>
+        <a href="reception.html" data-i18n="nav.reception" aria-current="page">پذیرش</a>
+      </nav>
+
+      <div class="header-tools">
+        <div class="lang-switch" role="group" aria-label="زبان" data-i18n-aria="a11y.lang">
+          <button class="lang-btn" data-lang="fa" type="button">FA</button>
+          <span class="lang-rule" aria-hidden="true"></span>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+        </div>
+
+        <button class="tool-btn selection-btn" id="selectionBtn" type="button" aria-label="انتخاب شما" data-i18n-aria="a11y.selection" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 8.5h14l-1 12H6l-1-12Z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M9 9V6.8a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          </svg>
+          <span class="selection-count" id="selectionCount">۰</span>
+        </button>
+
+        <button class="tool-btn menu-btn" id="menuBtn" type="button" aria-label="باز کردن منو" data-i18n-aria="a11y.menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <p class="mobile-kicker" data-i18n="brand.sub">گالری و آتلیه</p>
+      <nav class="mobile-nav" aria-label="منوی موبایل">
+        <a href="index.html#programs"><span data-num="1" data-pad="2">01</span><span data-i18n="nav.programs">دوره‌ها</span></a>
+        <a href="index.html#gallery"><span data-num="2" data-pad="2">02</span><span data-i18n="nav.gallery">گالری</span></a>
+        <a href="index.html#house"><span data-num="3" data-pad="2">03</span><span data-i18n="nav.house">درباره</span></a>
+        <a href="reception.html"><span data-num="4" data-pad="2">04</span><span data-i18n="nav.reception">پذیرش</span></a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <div class="lang-switch lang-switch-dark" role="group" aria-label="زبان" data-i18n-aria="a11y.lang">
+          <button class="lang-btn" data-lang="fa" type="button">FA</button>
+          <span class="lang-rule" aria-hidden="true"></span>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+        </div>
+        <p data-i18n="footer.location">تهران، ایران</p>
+        <a href="mailto:reception@kimiagallery.com">reception@kimiagallery.com</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <p class="kicker reveal" data-i18n="reception.kicker">پذیرش <span class="dot"></span> ثبت‌نام و بازدید</p>
+        <h1 class="page-title reveal" data-i18n="reception.title">از <em>میز پذیرش</em> شروع کنید.</h1>
+        <p class="page-lede reveal" data-i18n="reception.lede">جای خود را در یک آتلیه رزرو کنید، یا بازدیدی آرام از گالری ترتیب دهید. میز پذیرش تا یک روز کاری پاسخ می‌دهد.</p>
+        <nav class="breadcrumb reveal" aria-label="مسیر صفحه">
+          <a href="index.html" data-i18n="reception.crumbHome">خانه</a>
+          <span aria-hidden="true">/</span>
+          <span data-i18n="reception.crumb">پذیرش</span>
+        </nav>
+      </div>
+      <div class="page-hero-mark" aria-hidden="true">R</div>
+    </section>
+
+    <section class="section reception-section">
+      <div class="reception-grid">
+
+        <div class="form-panel reveal">
+          <div class="panel-head">
+            <p class="kicker" data-i18n="admission.kicker">۰۱ <span>پذیرش</span></p>
+            <h2 class="panel-title" data-i18n="admission.title">بگویید چه می‌خواهید بسازید.</h2>
+            <p class="panel-lede" data-i18n="admission.lede">این فرم یک نسخهٔ نمایشی است. اطلاعات شما از مرورگر بیرون نمی‌رود.</p>
+          </div>
+
+          <form id="admissionForm" novalidate>
+            <div class="form-row">
+              <label class="field">
+                <span class="field-label" data-i18n="form.name">نام و نام خانوادگی</span>
+                <input type="text" name="name" id="formName" autocomplete="name" placeholder="مثلاً نیلوفر امینی" data-i18n-placeholder="form.namePh">
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="form.phone">شمارهٔ تماس</span>
+                <input type="tel" name="phone" id="formPhone" autocomplete="tel" dir="ltr" placeholder="+98" data-i18n-placeholder="form.phonePh">
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label class="field">
+                <span class="field-label" data-i18n="form.email">ایمیل (اختیاری)</span>
+                <input type="email" name="email" id="formEmail" autocomplete="email" dir="ltr" placeholder="you@example.com" data-i18n-placeholder="form.emailPh">
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="form.program">دوره</span>
+                <select name="program" id="programSelect"></select>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label class="field">
+                <span class="field-label" data-i18n="form.level">سطح</span>
+                <select name="level" id="levelSelect">
+                  <option value="foundation" data-i18n="form.level1">پایه</option>
+                  <option value="intermediate" data-i18n="form.level2">متوسط</option>
+                  <option value="advanced" data-i18n="form.level3">پیشرفته</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="form.time">زمان ترجیحی</span>
+                <select name="time" id="timeSelect">
+                  <option value="morning" data-i18n="form.time1">صبح</option>
+                  <option value="afternoon" data-i18n="form.time2">بعد از ظهر</option>
+                  <option value="evening" data-i18n="form.time3">شب</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field field-full">
+              <span class="field-label" data-i18n="form.note">یادداشتی برای میز پذیرش</span>
+              <textarea name="note" id="formNote" rows="4" placeholder="از تجربهٔ خود بگویید، یا سؤالی که دارید." data-i18n-placeholder="form.notePh"></textarea>
+            </label>
+
+            <p class="form-error" id="formError" role="alert"></p>
+
+            <div class="form-foot">
+              <button class="btn btn-solid" type="submit">
+                <span data-i18n="form.submit">ارسال درخواست</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+              <p class="form-privacy" data-i18n="form.privacy">نسخهٔ نمایشی. اطلاعات شما به سرور فرستاده یا ذخیره نمی‌شود.</p>
+            </div>
+          </form>
+
+          <div class="form-success" id="formSuccess" hidden aria-live="polite">
+            <p class="kicker" data-i18n="success.kicker">درخواست آماده شد</p>
+            <h3 class="success-title" data-i18n="success.title">میز پذیرش یادداشت شما را دارد.</h3>
+            <p class="success-body" data-i18n="success.body">درخواست شما در همین مرورگر آماده شده است. این نسخهٔ نمایشی سرور ندارد، پس چیزی ارسال نشده. شمارهٔ زیر را برای مراجعه همراه داشته باشید.</p>
+            <div class="success-ref">
+              <span data-i18n="success.ref">شمارهٔ پیگیری</span>
+              <strong id="successRef">K-000000</strong>
+            </div>
+            <div class="success-detail" id="successDetail"></div>
+            <button class="btn btn-ghost" id="newRequestBtn" type="button" data-i18n="success.new">درخواست تازه</button>
+          </div>
+        </div>
+
+        <aside class="summary-panel reveal">
+          <div class="panel-head">
+            <p class="kicker" data-i18n="summary.kicker">۰۲ <span>انتخاب شما</span></p>
+            <h2 class="panel-title" data-i18n="summary.title">دوره‌های انتخابی.</h2>
+          </div>
+          <div class="summary-list" id="selectionSummary"></div>
+          <div class="summary-foot" id="summaryFoot"></div>
+          <a class="summary-browse" href="index.html#programs" data-i18n="summary.browse">دیدن دوره‌ها</a>
+          <p class="summary-note" data-i18n="summary.note">شهریه در میز پذیرش نهایی می‌شود.</p>
+        </aside>
+
+      </div>
+    </section>
+
+    <section class="desk">
+      <div class="desk-inner">
+        <div class="desk-head reveal">
+          <p class="kicker kicker-light" data-i18n="desk.kicker">۰۳ <span>میز پذیرش</span></p>
+          <h2 class="desk-title" data-i18n="desk.title">ما را پیدا کنید.</h2>
+        </div>
+
+        <div class="desk-grid">
+          <div class="desk-card reveal">
+            <span class="desk-index" data-num="1" data-pad="2">01</span>
+            <h3 data-i18n="desk.visit">بازدید</h3>
+            <p data-i18n="desk.address">تهران، فرشته، خیابان خاکزاد، شمارهٔ ۱۸</p>
+            <p class="desk-muted" data-i18n="desk.appointment">با هماهنگی قبلی</p>
+          </div>
+          <div class="desk-card reveal">
+            <span class="desk-index" data-num="2" data-pad="2">02</span>
+            <h3 data-i18n="desk.hours">ساعات</h3>
+            <p data-i18n="desk.hours1">شنبه تا پنجشنبه</p>
+            <p class="desk-muted" data-i18n="desk.hours2">۱۰ تا ۱۹</p>
+            <p class="desk-muted" data-i18n="desk.hours3">جمعه، تعطیل</p>
+          </div>
+          <div class="desk-card reveal">
+            <span class="desk-index" data-num="3" data-pad="2">03</span>
+            <h3 data-i18n="desk.contact">تماس</h3>
+            <a href="tel:+982122640000" dir="ltr">+98 21 2264 0000</a>
+            <a href="mailto:reception@kimiagallery.com">reception@kimiagallery.com</a>
+          </div>
+          <div class="desk-map reveal" aria-hidden="true">
+            <div class="map-grid"></div>
+            <div class="map-road map-road-a"></div>
+            <div class="map-road map-road-b"></div>
+            <span class="map-pin"><i></i></span>
+            <p class="map-label">FERESHTEH<br>TEHRAN</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <div class="faq-grid">
+        <div class="faq-head reveal">
+          <p class="kicker" data-i18n="faq.kicker">۰۴ <span>پرسش‌ها</span></p>
+          <h2 class="section-title" data-i18n="faq.title">پیش از آمدن.</h2>
+        </div>
+        <div class="faq-list reveal">
+          <details>
+            <summary>
+              <span data-i18n="faq.q1">برای شرکت در دوره‌ها به تجربه نیاز دارم؟</span>
+              <i aria-hidden="true"></i>
+            </summary>
+            <p data-i18n="faq.a1">بیشتر دوره‌ها از سطح پایه آغاز می‌شوند. اگر پیش‌تر کار کرده‌اید، میز پذیرش پس از یک گفت‌وگوی کوتاه شما را در سطح درست قرار می‌دهد.</p>
+          </details>
+          <details>
+            <summary>
+              <span data-i18n="faq.q2">می‌توانم پیش از ثبت‌نام بیایم؟</span>
+              <i aria-hidden="true"></i>
+            </summary>
+            <p data-i18n="faq.a2">بله. بازدید با هماهنگی قبلی است و می‌توانید پایان یک کلاس را از نزدیک ببینید.</p>
+          </details>
+          <details>
+            <summary>
+              <span data-i18n="faq.q3">برای پارکینگ چه ترتیبی هست؟</span>
+              <i aria-hidden="true"></i>
+            </summary>
+            <p data-i18n="faq.a3">در خیابان خاکزاد پارکینگ خیابانی هست، و یک پارکینگ کوچک پشت ساختمان.</p>
+          </details>
+          <details>
+            <summary>
+              <span data-i18n="faq.q4">مدرک پایان دوره چه اعتباری دارد؟</span>
+              <i aria-hidden="true"></i>
+            </summary>
+            <p data-i18n="faq.a4">مدرک کیمیا با همکاری یک نهاد بین‌المللی صادر می‌شود و برای ادامهٔ تحصیل یا کار در بیرون از ایران قابل ارائه است.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="index.html" aria-label="کیمیا" data-i18n-aria="a11y.home">
+          <span class="brand-mark">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="22.4" fill="none" stroke="currentColor" stroke-width="0.7"/>
+              <path d="M17.4 13.5v21M30.8 13.5L18.6 24l12.2 10.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">KIMIA</span>
+            <span class="brand-sub" data-i18n="brand.sub">گالری و آتلیه</span>
+          </span>
+        </a>
+        <p class="footer-about" data-i18n="footer.about">گالری و آتلیه‌ای برای هنر معاصر ایران، در شمال تهران.</p>
+
+        <div class="logo-uploader">
+          <div class="logo-preview" id="logoPreview">
+            <span class="logo-preview-empty" data-i18n="footer.logoEmpty">لوگوی شما اینجا</span>
+          </div>
+          <div class="logo-uploader-copy">
+            <p class="logo-uploader-title" data-i18n="footer.logoTitle">نشان خود را بگذارید</p>
+            <p class="logo-uploader-note" data-i18n="footer.logoNote">لوگوی خود را جایگزین مونوگرام کنید. فقط در همین مرورگر می‌ماند.</p>
+            <div class="logo-uploader-actions">
+              <button class="link-btn" id="logoUploadBtn" type="button" data-i18n="footer.logoUpload">بارگذاری لوگو</button>
+              <button class="link-btn is-muted" id="logoResetBtn" type="button" data-i18n="footer.logoReset" hidden>حذف</button>
+            </div>
+            <input type="file" id="logoInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading" data-i18n="footer.explore">کاوش</h3>
+        <a href="index.html#programs" data-i18n="nav.programs">دوره‌ها</a>
+        <a href="index.html#gallery" data-i18n="nav.gallery">گالری</a>
+        <a href="index.html#house" data-i18n="nav.house">درباره</a>
+        <a href="reception.html" data-i18n="nav.reception">پذیرش</a>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading" data-i18n="footer.contact">تماس</h3>
+        <p data-i18n="footer.address">تهران، فرشته، خیابان خاکزاد، شمارهٔ ۱۸</p>
+        <a href="tel:+982122640000" dir="ltr">+98 21 2264 0000</a>
+        <a href="mailto:reception@kimiagallery.com">reception@kimiagallery.com</a>
+        <p data-i18n="footer.hours">شنبه تا پنجشنبه، ۱۰ تا ۱۹</p>
+      </div>
+
+      <div class="footer-col footer-newsletter">
+        <h3 class="footer-heading" data-i18n="footer.newsletter">خبرنامه</h3>
+        <p data-i18n="footer.newsletterNote">یک نامهٔ کوتاه در هر فصل. نمایشگاه‌ها، دوره‌های تازه، و هیچ چیز دیگر.</p>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <label class="sr-only" for="newsletterEmail" data-i18n="footer.emailLabel">نشانی ایمیل</label>
+          <input type="email" id="newsletterEmail" name="email" placeholder="نشانی ایمیل شما" data-i18n-placeholder="footer.emailPlaceholder" autocomplete="email">
+          <button type="submit" aria-label="عضویت در خبرنامه" data-i18n-aria="a11y.subscribe">→</button>
+        </form>
+        <p class="form-note" id="newsletterNote" role="status"></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 <span data-i18n="footer.name">گالری کیمیا</span>. <span data-i18n="footer.rights">همهٔ حقوق محفوظ است.</span></p>
+      <div class="footer-social">
+        <a href="#" data-i18n="footer.instagram">اینستاگرام</a>
+        <a href="#" data-i18n="footer.whatsapp">واتس‌اپ</a>
+      </div>
+      <p data-i18n="footer.location">تهران، ایران</p>
+    </div>
+  </footer>
+
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+  <aside class="selection-drawer" id="selectionDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true" inert>
+    <div class="drawer-head">
+      <h2 id="drawerTitle" data-i18n="drawer.title">انتخاب شما</h2>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="بستن" data-i18n-aria="a11y.close">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot" id="drawerFoot"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button class="toast-action" id="toastAction" type="button" data-i18n="drawer.view">دیدن انتخاب</button>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

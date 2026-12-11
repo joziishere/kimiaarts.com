@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  html, body { margin: 0; padding: 0; background: #f6f1e7; }
+  iframe { display: block; width: 100vw; height: 100vh; border: 0; }
+</style>
+</head>
+<body>
+<iframe id="frame"></iframe>
+<script>
+  var params = new URLSearchParams(location.search);
+  var frame = document.getElementById('frame');
+  if (params.get('w')) { frame.style.width = params.get('w') + 'px'; }
+  if (params.get('h')) { frame.style.height = params.get('h') + 'px'; }
+  frame.src = params.get('page') || 'index.html';
+  frame.addEventListener('load', function () {
+    var win = frame.contentWindow;
+    var doc = frame.contentDocument;
+    var style = doc.createElement('style');
+    style.textContent = '.reveal{opacity:1!important;transform:none!important;transition:none!important}';
+    if (params.get('nt') === '1') {
+      style.textContent += ' *,*::before,*::after{transition:none!important;animation:none!important}';
+    }
+    doc.head.appendChild(style);
+    var offset = Number(params.get('offset') || 100);
+    var run = function () {
+      var selector = params.get('sel');
+      var target = 0;
+      if (selector) {
+        var element = doc.querySelector(selector);
+        if (element) {
+          target = element.getBoundingClientRect().top + win.scrollY - offset;
+        }
+      } else {
+        target = Number(params.get('y') || 0);
+      }
+      win.scrollTo({ top: target, behavior: 'instant' });
+      var act = params.get('act');
+      if (act === 'drawer') {
+        doc.querySelector('#selectionBtn').click();
+      } else if (act === 'menu') {
+        doc.querySelector('#menuBtn').click();
+      } else if (act === 'added') {
+        doc.querySelector('.add-btn').click();
+      } else if (act === 'en') {
+        doc.querySelector('.lang-btn[data-lang="en"]').click();
+      } else if (act === 'painting') {
+        doc.querySelector('.filter[data-filter="painting"]').click();
+      }
+      win.setTimeout(function () {
+        win.scrollTo({ top: target, behavior: 'instant' });
+      }, 500);
+    };
+    run();
+  });
+</script>
+</body>
+</html>

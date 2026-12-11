@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><style>
+html,body{margin:0;padding:0;background:#fff;font:12px monospace}
+iframe{display:block;border:0;width:1440px;height:900px}
+</style></head>
+<body>
+<iframe id="f"></iframe>
+<pre id="out"></pre>
+<script>
+var q = new URLSearchParams(location.search);
+var W = Number(q.get('w') || 1440);
+var H = Number(q.get('h') || 900);
+var frame = document.getElementById('f');
+frame.style.width = W + 'px';
+frame.style.height = H + 'px';
+frame.src = q.get('src') || 'index.html';
+
+function cls(el) {
+  return typeof el.className === 'string' ? el.className : el.tagName.toLowerCase();
+}
+
+frame.addEventListener('load', function () {
+  var win = frame.contentWindow;
+  var doc = frame.contentDocument;
+  var out = {};
+  var cw = doc.documentElement.clientWidth;
+  out.viewport = win.innerWidth + 'x' + win.innerHeight;
+  out.scrollW = doc.documentElement.scrollWidth;
+  out.overflow = doc.documentElement.scrollWidth > cw + 1;
+
+  var act = q.get('act');
+  if (q.get('notrans') === '1') {
+    var st = doc.createElement('style');
+    st.textContent = '*,*::before,*::after{transition:none!important;animation:none!important}';
+    doc.head.appendChild(st);
+  }
+  if (act === 'drawer') {
+    var add = doc.querySelector('.add-btn');
+    if (add) { add.click(); }
+    doc.querySelector('#selectionBtn').click();
+  }
+  if (act === 'menu') {
+    doc.querySelector('#menuBtn').click();
+  }
+
+  win.setTimeout(function () {
+    if (act === 'drawer') {
+      var d = doc.querySelector('#selectionDrawer');
+      var r = d.getBoundingClientRect();
+      out.drawer = { open: d.classList.contains('is-open'), w: Math.round(r.width), left: Math.round(r.left), right: Math.round(r.right), inert: d.inert, vis: getComputedStyle(d).visibility };
+      var body = doc.querySelector('#drawerBody');
+      out.drawerText = (body.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 90);
+      out.drawerItems = body.querySelectorAll('.drawer-item, .drawer-row, li').length;
+    }
+    if (act === 'menu') {
+      var m = doc.querySelector('#mobileMenu');
+      var mr = m.getBoundingClientRect();
+      out.menu = { open: m.classList.contains('is-open'), visible: getComputedStyle(m).visibility, opacity: getComputedStyle(m).opacity, w: Math.round(mr.width), h: Math.round(mr.height) };
+    }
+    if (act === 'visit') {
+      var vt = doc.querySelector('.visit-title');
+      var vb = doc.querySelector('.visit-inner .btn');
+      var vtr = vt.getBoundingClientRect();
+      var vbr = vb.getBoundingClientRect();
+      out.visit = { titleL: Math.round(vtr.left), titleR: Math.round(vtr.right), btnL: Math.round(vbr.left), btnR: Math.round(vbr.right) };
+    }
+    if (act === 'cardw') {
+      var cards = Array.prototype.slice.call(doc.querySelectorAll('.program-card'));
+      out.cards = cards.map(function (c) {
+        var b = c.getBoundingClientRect();
+        return Math.round(b.width) + 'x' + Math.round(b.height);
+      });
+      var art = doc.querySelector('.card-media, .card-art, .card-figure');
+      out.artSel = art ? art.className : 'none';
+      if (art) { var ab = art.getBoundingClientRect(); out.artRatio = (ab.width / ab.height).toFixed(2); }
+    }
+    if (act === 'rects') {
+      var sel = ['html', 'body', '.site-header', '.header-inner', '.brand', '.brand-mark', '.header-tools', '.hero', '.hero-inner', '.hero-copy', '.hero-title', '.art-frame'];
+      out.rects = sel.map(function (s) {
+        var el = doc.querySelector(s);
+        if (!el) { return s + ':none'; }
+        var b = el.getBoundingClientRect();
+        return s + ' L' + Math.round(b.left) + ' R' + Math.round(b.right) + ' W' + Math.round(b.width);
+      });
+      out.bodyScroll = doc.body.scrollWidth;
+      out.htmlScroll = doc.documentElement.scrollWidth;
+      out.client = doc.documentElement.clientWidth;
+      out.inner = win.innerWidth;
+      out.scrollX = win.scrollX;
+      out.gutter = getComputedStyle(doc.documentElement).getPropertyValue('--gutter');
+    }
+    document.getElementById('out').textContent = 'PROBE' + JSON.stringify(out);
+  }, 900);
+});
+</script>
+</body>
+</html>
